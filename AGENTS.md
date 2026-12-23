@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All editable site content (contacts, navigation, services, gallery photos, testimonials) lives in `src/data/site.ts`; components read from it and never hard-code it. Why: the owner must be able to update content in one place.
+- Every WhatsApp link is built with `whatsappUrl()` from `src/lib/whatsapp.ts`. Why: one source for the official number.
+- Booking rules (validation, message text) live in `src/lib/booking.ts` and are covered by `src/test/booking.test.ts`; the form is client-only and hands off to WhatsApp, with no backend. Why: the owner chose WhatsApp as the only destination for requests.
+- Site sections are independent components in `src/components/site/`; each nav item is its own route file. Why: reusable sections, crawlable pages.
+- Photos are CDN assets (`src/assets/*.asset.json`) in two widths, rendered through `Picture`. Why: fast loading without layout shift.
